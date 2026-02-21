@@ -1,4 +1,4 @@
-public class Clothing extends Product implements Sellable,Returnable {
+public class Clothing extends Product implements Returnable {
 
     private int size;
     private String material;
@@ -8,8 +8,7 @@ public class Clothing extends Product implements Sellable,Returnable {
         this.material = material;
     }
 
-    @Override
-    public void sell(int quantity) throws InsufficientStockException {
-
+    public String returnType(){
+        return "Clothing";
     }
 }

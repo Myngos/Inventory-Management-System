@@ -1,7 +1,3 @@
-import java.util.ArrayList;
-import java.util.Scanner;
-
-// Product.java (abstract class)
 public abstract class Product implements Sellable {
     protected String id;
     protected String name;
@@ -24,21 +20,28 @@ public abstract class Product implements Sellable {
     public int getStock(){
         return stock;
     };
-    public void sell(ArrayList<Product> products, Scanner sc) throws InsufficientStockException{
-       System.out.println("1. Electronics ");
-       System.out.println("2. Food");
-       System.out.println("3. Clothing");
-       System.out.println("What would you like to buy? :");
-       int choice = sc.nextInt();
-       sc.nextLine();
 
-       if(choice == 1){
-           for (int i = 0;i < products.size(); i++){
+    @Override
+    public void sell(int quantity) throws InsufficientStockException {
+        if(quantity < stock && quantity > 0){
+            stock = stock - quantity;
+        }else {
+            throw new InsufficientStockException("Not enough"+ name+"in stock");
+        }
+    }
 
-           }
-       }
-    };
-    public void restock(int quantity){
+    @Override
+    public void restock(int quantity) {
 
-    };
+        if(quantity > 0){
+            stock = stock + quantity;
+        }else{
+            System.out.println("Not enough!");
+        }
+    }
+    public String getName(){
+        return name;
+    }
+
+    public abstract String returnType();
 }
